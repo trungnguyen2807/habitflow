@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: habitflow-app
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_SSL
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: habitflow-db
+          property: connectionString
+
+databases:
+  - name: habitflow-db
+    plan: free
+    region: singapore
+    databaseName: habitflow
+    user: habitflow
+    postgresMajorVersion: "16"
+    ipAllowList: []
